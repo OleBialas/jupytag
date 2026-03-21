@@ -11,7 +11,7 @@
     "url": "https://github.com/OleBialas/jupytag.git"
   },
   "engines": {
-    "vscode": "^1.85.0"
+    "vscode": "^1.105.0"
   },
   "categories": [
     "Other"
