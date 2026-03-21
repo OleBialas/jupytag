@@ -3,6 +3,8 @@
   "displayName": "Jupytag",
   "description": "Create keybindings for adding custom tags to cells",
   "version": "0.0.1",
+  "publisher": "DrBallistic",
+  "icon": "images/icon.png",
   "engines": {
     "vscode": "^1.105.0"
   },
