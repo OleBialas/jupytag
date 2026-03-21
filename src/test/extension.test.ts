@@ -1,15 +1,28 @@
 import * as assert from 'assert';
+import { normalizeId } from '../extension';
 
-// You can import and use all API from the 'vscode' module
-// as well as import your extension to test it
-import * as vscode from 'vscode';
-// import * as myExtension from '../../extension';
+suite('normalizeId', () => {
+	test('lowercase passthrough', () => {
+		assert.strictEqual(normalizeId('solution'), 'solution');
+	});
 
-suite('Extension Test Suite', () => {
-	vscode.window.showInformationMessage('Start all tests.');
+	test('converts to lowercase', () => {
+		assert.strictEqual(normalizeId('MyTag'), 'mytag');
+	});
 
-	test('Sample test', () => {
-		assert.strictEqual(-1, [1, 2, 3].indexOf(5));
-		assert.strictEqual(-1, [1, 2, 3].indexOf(0));
+	test('replaces spaces with hyphens', () => {
+		assert.strictEqual(normalizeId('my tag'), 'my-tag');
+	});
+
+	test('replaces special characters with hyphens', () => {
+		assert.strictEqual(normalizeId('TODO_Item!'), 'todo-item');
+	});
+
+	test('collapses multiple separators into one hyphen', () => {
+		assert.strictEqual(normalizeId('foo  bar__baz'), 'foo-bar-baz');
+	});
+
+	test('strips leading and trailing hyphens', () => {
+		assert.strictEqual(normalizeId('__foo__'), 'foo');
 	});
 });

@@ -59,7 +59,7 @@ function registerTagCommands(context: vscode.ExtensionContext) {
 	});
 }
 
-function normalizeId(tag: string): string {
+export function normalizeId(tag: string): string {
 	// Convert tag to a valid command ID
 	// Replace spaces and special characters with hyphens, convert to lowercase
 	return tag.toLowerCase()
