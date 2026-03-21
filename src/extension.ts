@@ -79,12 +79,18 @@ async function addTagToCurrentCell(tag: string) {
 		const notebook = notebookEditor.notebook;
 		const selection = notebookEditor.selections[0];
 
-		if (!selection || selection.isEmpty) {
+		if (!selection) {
 			vscode.window.showErrorMessage('No cell selected');
 			return;
 		}
 
 		const cellIndex = selection.start;
+
+		if (cellIndex >= notebook.cellCount) {
+			vscode.window.showErrorMessage('No cell selected');
+			return;
+		}
+
 		const cell = notebook.cellAt(cellIndex);
 
 		// Get current metadata - cell.metadata contains the custom metadata
