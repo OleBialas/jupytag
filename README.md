@@ -1,5 +1,7 @@
 # Jupytag
 
+![CI](https://github.com/OleBialas/jupytag/actions/workflows/ci.yml/badge.svg)
+
 Quickly add custom tags to Jupyter notebook cells using keyboard shortcuts.
 
 ## Features
